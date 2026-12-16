@@ -115,7 +115,7 @@ main > section {
 .pre-word {
   display: flex;
   overflow: hidden;
-  font: 800 clamp(28px, 5vw, 56px)/1 Unbounded, sans-serif;
+  font: 800 clamp(22px, 3.4vw, 36px)/1 Unbounded, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -243,7 +243,7 @@ main > section {
 }
 
 .mobile-menu a {
-  font: 700 clamp(30px, 9vw, 52px)/1.1 Unbounded, sans-serif;
+  font: 700 clamp(24px, 7vw, 36px)/1.2 Unbounded, sans-serif;
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -293,9 +293,9 @@ main > section {
 }
 
 .sh h2 {
-  font-size: clamp(38px, 6.6vw, 112px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .sh p {
@@ -328,9 +328,9 @@ main > section {
 }
 
 .hero-title {
-  font-size: clamp(34px, min(7.8vw, 13vh), 150px);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-size: clamp(30px, min(5vw, 9vh), 92px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   padding: 3vh var(--pad) 0;
   flex: 1;
   display: flex;
@@ -379,7 +379,7 @@ main > section {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 700 clamp(17px, 1.6vw, 22px) Unbounded, sans-serif;
+  font: 700 clamp(15px, 1.2vw, 17px) Unbounded, sans-serif;
   color: var(--mint);
   padding-bottom: 8px;
   background: linear-gradient(var(--mint), var(--mint)) left bottom / 100% 2px no-repeat;
@@ -460,10 +460,10 @@ main > section {
   position: absolute;
   right: -2vw;
   bottom: -8vh;
-  font: 800 46vh/1 Unbounded, sans-serif;
+  font: 800 30vh/1 Unbounded, sans-serif;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--line);
+  -webkit-text-stroke: 1px rgba(172, 255, 247, 0.1);
   pointer-events: none;
   user-select: none;
 }
@@ -481,9 +481,9 @@ main > section {
 }
 
 .hs-panel h3 {
-  font-size: clamp(40px, 5.4vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3.2vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   margin: 20px 0 24px;
 }
 
@@ -583,7 +583,7 @@ main > section {
   display: flex;
   align-items: center;
   gap: 28px;
-  padding: 22px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
   transition: opacity 0.4s;
 }
@@ -601,8 +601,8 @@ main > section {
 }
 
 .dl-title {
-  font: 700 clamp(26px, 4.6vw, 72px)/1.05 Unbounded, sans-serif;
-  letter-spacing: -0.03em;
+  font: 700 clamp(19px, 2.2vw, 34px)/1.2 Unbounded, sans-serif;
+  letter-spacing: -0.01em;
   transition: transform 0.5s var(--ease), color 0.4s;
 }
 
@@ -683,9 +683,9 @@ main > section {
 }
 
 .row h3 {
-  font-size: clamp(28px, 4vw, 60px);
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-size: clamp(20px, 2.2vw, 32px);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .row p {
@@ -751,8 +751,8 @@ main > section {
 }
 
 .c-handle {
-  font: 700 clamp(26px, 5vw, 80px)/1.05 Unbounded, sans-serif;
-  letter-spacing: -0.03em;
+  font: 700 clamp(20px, 2.8vw, 40px)/1.15 Unbounded, sans-serif;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   transition: transform 0.6s var(--ease);
 }
@@ -807,9 +807,9 @@ main > section {
 
 .footer-word span {
   display: block;
-  font: 800 25vw/0.78 Unbounded, sans-serif;
-  letter-spacing: -0.06em;
-  color: var(--mint);
+  font: 800 16vw/0.78 Unbounded, sans-serif;
+  letter-spacing: -0.04em;
+  color: rgba(172, 255, 247, 0.1);
   user-select: none;
 }
 
@@ -885,8 +885,8 @@ main > section {
   }
 
   .hs-big {
-    font-size: 220px;
-    bottom: -40px;
+    font-size: 140px;
+    bottom: -24px;
   }
 
   .hs-logo {
