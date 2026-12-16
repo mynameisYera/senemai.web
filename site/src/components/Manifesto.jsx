@@ -1,13 +1,15 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
-const TEXT = 'Логотип, брендбук и ролики от одной команды и в одном стиле — чтобы ваш бизнес узнавали в ленте с первой секунды.'
-const HIGHLIGHT = new Set(['одной', 'одном', 'узнавали', 'первой', 'секунды.'])
+const TEXT =
+  'Мы соединяем дизайн и искусственный интеллект, чтобы ваш бизнес выглядел дорого, звучал уверенно и продавал каждый день.'
+const HIGHLIGHT = new Set(['дизайн', 'интеллект,', 'дорого,', 'уверенно', 'продавал'])
 
 function Word({ children, range, progress, accent }) {
-  const opacity = useTransform(progress, range, [0.15, 1])
+  const opacity = useTransform(progress, range, [0.12, 1])
+  const y = useTransform(progress, range, [8, 0])
   return (
-    <motion.span className={accent ? 'mw accent' : 'mw'} style={{ opacity }}>
+    <motion.span className={accent ? 'mw accent' : 'mw'} style={{ opacity, y }}>
       {children}
     </motion.span>
   )
@@ -15,7 +17,7 @@ function Word({ children, range, progress, accent }) {
 
 export default function Manifesto() {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 50%'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 45%'] })
   const words = TEXT.split(' ')
 
   return (

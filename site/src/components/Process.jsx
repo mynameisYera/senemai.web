@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { EASE, STEPS } from '../data'
-import { Reveal } from './ui'
+import { Reveal, Scramble } from './ui'
 
 export default function Process() {
   const ref = useRef(null)
@@ -13,9 +13,11 @@ export default function Process() {
       <div className="wrap process-grid">
         <div className="process-side">
           <Reveal className="head">
-            <span className="eyebrow">Как мы работаем</span>
+            <span className="eyebrow">
+              <Scramble text="Как мы работаем" />
+            </span>
             <h2>От брифа до результата</h2>
-            <p>Четыре шага. Вы всегда знаете, на каком этапе проект и что будет дальше.</p>
+            <p>Четыре понятных шага. Вы всегда знаете, на каком этапе проект и что будет дальше.</p>
           </Reveal>
         </div>
 
@@ -33,10 +35,7 @@ export default function Process() {
             >
               <motion.span
                 className="tl-dot"
-                variants={{
-                  off: { scale: 0.6, backgroundColor: 'rgba(0, 20, 39, 1)' },
-                  on: { scale: 1, backgroundColor: 'rgba(172, 255, 247, 1)' },
-                }}
+                variants={{ off: { scale: 0.6, opacity: 0.4 }, on: { scale: 1, opacity: 1 } }}
                 transition={{ duration: 0.5, ease: EASE }}
               />
               <motion.div

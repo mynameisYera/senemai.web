@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { EASE, NAV, TELEGRAM } from '../data'
-import { Logo, Magnetic } from './ui'
+import { Magnetic } from './ui'
 
 export default function Header() {
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -24,7 +25,7 @@ export default function Header() {
       >
         <div className="wrap header-row">
           <a className="brand" href="#top" onClick={() => setOpen(false)}>
-            <Logo />
+            <img src="/logo.png" alt="" />
             <span>Senem AI</span>
           </a>
           <nav className="nav">
@@ -51,6 +52,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+        <motion.div className="progress" style={{ scaleX: progress }} />
       </motion.header>
 
       <AnimatePresence>
@@ -72,6 +74,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: EASE }}
                 >
+                  <small>0{i + 1}</small>
                   {n.label}
                 </motion.a>
               ))}
