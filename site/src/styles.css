@@ -410,21 +410,21 @@ ul {
 
 .badge {
   position: absolute;
-  inset: 4%;
-  width: 92%;
-  height: 92%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
 .badge-spin {
   transform-origin: 100px 100px;
-  animation: spin 30s linear infinite;
+  animation: spin 36s linear infinite;
 }
 
 .badge text {
-  font: 600 10.5px Unbounded, sans-serif;
-  fill: var(--mut);
-  text-transform: uppercase;
+  font: 700 11px Unbounded, sans-serif;
+  fill: var(--txt);
+  letter-spacing: 0.04em;
 }
 
 @keyframes spin {
@@ -432,7 +432,7 @@ ul {
 }
 
 .mark-logo {
-  width: 52%;
+  width: 38%;
   color: var(--mint);
   transform: translateZ(50px);
   animation: float 6s ease-in-out infinite;

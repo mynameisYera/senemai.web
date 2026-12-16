@@ -12,7 +12,7 @@ const WORDS = [
   { t: 'продаёт.', accent: true },
 ]
 
-const BADGE = 'брендинг · видео · senem ai · брендинг · видео · senem ai · '
+const BADGE = 'SENEM AI · БРЕНДИНГ · ВИДЕО · SENEM AI · БРЕНДИНГ · ВИДЕО · '
 
 export default function Hero({ ready }) {
   const ref = useRef(null)
@@ -101,11 +101,11 @@ export default function Hero({ ready }) {
           <motion.div className="mark" style={{ rotateX, rotateY }}>
             <motion.svg className="badge" viewBox="0 0 200 200" style={{ rotate: badgeRotate }} aria-hidden="true">
               <defs>
-                <path id="badge-circle" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0" />
+                <path id="badge-circle" d="M100,100 m-94,0 a94,94 0 1,1 188,0 a94,94 0 1,1 -188,0" />
               </defs>
               <g className="badge-spin">
                 <text>
-                  <textPath href="#badge-circle" textLength="536" lengthAdjust="spacing">
+                  <textPath href="#badge-circle" textLength="590" lengthAdjust="spacing">
                     {BADGE}
                   </textPath>
                 </text>
