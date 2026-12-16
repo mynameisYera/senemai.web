@@ -1,31 +1,28 @@
 import { useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { EASE, NAV, TELEGRAM } from '../data'
-import { Magnetic } from './ui'
+import { Arrow, Logo } from './ui'
 
 export default function Header() {
   const { scrollY, scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   const [hidden, setHidden] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
   useMotionValueEvent(scrollY, 'change', (v) => {
     const prev = scrollY.getPrevious() ?? 0
     setHidden(v > prev && v > 240)
-    setScrolled(v > 20)
   })
 
   return (
     <>
       <motion.header
-        className={`header${scrolled ? ' is-scrolled' : ''}`}
+        className="header"
         animate={{ y: hidden && !open ? '-110%' : '0%' }}
         transition={{ duration: 0.45, ease: EASE }}
       >
-        <div className="wrap header-row">
+        <div className="header-row">
           <a className="brand" href="#top" onClick={() => setOpen(false)}>
-            <img src="/logo.png" alt="" />
+            <Logo />
             <span>Senem AI</span>
           </a>
           <nav className="nav">
@@ -35,33 +32,28 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <div className="header-cta">
-            <Magnetic>
-              <a className="btn fill sm" href={TELEGRAM} target="_blank" rel="noreferrer">
-                Написать нам
-              </a>
-            </Magnetic>
-            <button
-              className={`burger${open ? ' is-open' : ''}`}
-              aria-label="Меню"
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <i />
-              <i />
-            </button>
-          </div>
+          <a className="header-tg" href={TELEGRAM} target="_blank" rel="noreferrer">
+            Telegram <Arrow size={14} />
+          </a>
+          <button
+            className={`burger${open ? ' is-open' : ''}`}
+            aria-label="Меню"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? 'Закрыть' : 'Меню'}
+          </button>
         </div>
-        <motion.div className="progress" style={{ scaleX: progress }} />
+        <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
       </motion.header>
 
       <AnimatePresence>
         {open && (
           <motion.div
             className="mobile-menu"
-            initial={{ clipPath: 'circle(0% at 100% 0%)' }}
-            animate={{ clipPath: 'circle(150% at 100% 0%)' }}
-            exit={{ clipPath: 'circle(0% at 100% 0%)' }}
+            initial={{ y: '-100%' }}
+            animate={{ y: '0%' }}
+            exit={{ y: '-100%' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
           >
             <nav>
@@ -72,7 +64,7 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.06, duration: 0.6, ease: EASE }}
+                  transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: EASE }}
                 >
                   <small>0{i + 1}</small>
                   {n.label}

@@ -1,23 +1,14 @@
-import { useEffect, useState } from 'react'
-import { animate, motion } from 'framer-motion'
+import { useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { EASE } from '../data'
+import { Logo } from './ui'
 
 export default function Preloader({ onDone }) {
-  const [n, setN] = useState(0)
-
   useEffect(() => {
     document.body.style.overflow = 'hidden'
-    let timer
-    const controls = animate(0, 100, {
-      duration: 1.6,
-      ease: [0.65, 0, 0.35, 1],
-      onUpdate: (v) => setN(Math.round(v)),
-      onComplete: () => {
-        timer = setTimeout(onDone, 250)
-      },
-    })
+    const t = setTimeout(onDone, 1500)
     return () => {
-      controls.stop()
-      clearTimeout(timer)
+      clearTimeout(t)
       document.body.style.overflow = ''
     }
   }, [onDone])
@@ -25,19 +16,29 @@ export default function Preloader({ onDone }) {
   return (
     <motion.div
       className="preloader"
-      initial={{ clipPath: 'inset(0 0 0% 0)' }}
-      exit={{ clipPath: 'inset(0 0 100% 0)' }}
+      initial={{ y: '0%' }}
+      exit={{ y: '-100%' }}
       transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
     >
-      <div className="pre-logo">
-        <img src="/logo.png" alt="" className="pre-ghost" />
-        <img src="/logo.png" alt="" className="pre-fill" style={{ clipPath: `inset(${100 - n}% 0 0 0)` }} />
+      <motion.div
+        initial={{ scale: 0.4, rotate: -120, opacity: 0 }}
+        animate={{ scale: 1, rotate: 0, opacity: 1 }}
+        transition={{ duration: 1.1, ease: EASE }}
+      >
+        <Logo className="pre-logo" />
+      </motion.div>
+      <div className="pre-word">
+        {'Senem'.split('').map((ch, i) => (
+          <motion.span
+            key={i}
+            initial={{ y: '110%' }}
+            animate={{ y: '0%' }}
+            transition={{ delay: 0.3 + i * 0.06, duration: 0.8, ease: EASE }}
+          >
+            {ch}
+          </motion.span>
+        ))}
       </div>
-      <div className="pre-meta">
-        <span>Senem AI</span>
-        <span className="pre-count">{String(n).padStart(3, '0')}</span>
-      </div>
-      <div className="pre-bar" style={{ transform: `scaleX(${n / 100})` }} />
     </motion.div>
   )
 }
