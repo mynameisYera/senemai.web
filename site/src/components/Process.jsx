@@ -1,39 +1,54 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring } from 'framer-motion'
 import { EASE, STEPS } from '../data'
-import { SectionHead } from './ui'
+import { Reveal, Scramble } from './ui'
 
 export default function Process() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 65%'] })
+  const fill = useSpring(scrollYProgress, { stiffness: 100, damping: 30 })
+
   return (
     <section id="process" className="process">
-      <div className="wrap">
-        <SectionHead num="03" label="Процесс" title={['От брифа', 'до результата']} />
+      <div className="wrap process-grid">
+        <div className="process-side">
+          <Reveal className="head">
+            <span className="eyebrow">
+              <Scramble text="Как мы работаем" />
+            </span>
+            <h2>От брифа до результата</h2>
+            <p>Четыре понятных шага. Вы всегда знаете, на каком этапе проект и что будет дальше.</p>
+          </Reveal>
+        </div>
 
-        <ol className="rows">
+        <div className="timeline" ref={ref}>
+          <div className="tl-line">
+            <motion.span style={{ scaleY: fill }} />
+          </div>
           {STEPS.map((s, i) => (
-            <motion.li
+            <motion.div
+              className="tl-step"
               key={s.title}
-              className="row"
               initial="off"
               whileInView="on"
-              viewport={{ once: true, amount: 0.6 }}
+              viewport={{ amount: 0.8, margin: '0px 0px -25% 0px' }}
             >
               <motion.span
-                className="row-rule"
-                variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }}
-                transition={{ duration: 1.2, delay: i * 0.08, ease: EASE }}
+                className="tl-dot"
+                variants={{ off: { scale: 0.6, opacity: 0.4 }, on: { scale: 1, opacity: 1 } }}
+                transition={{ duration: 0.5, ease: EASE }}
               />
               <motion.div
-                className="row-inner"
-                variants={{ off: { opacity: 0, y: 24 }, on: { opacity: 1, y: 0 } }}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.08, ease: EASE }}
+                variants={{ off: { opacity: 0.35, x: 20 }, on: { opacity: 1, x: 0 } }}
+                transition={{ duration: 0.7, ease: EASE }}
               >
-                <span className="row-num">0{i + 1}</span>
+                <span className="tl-num">0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </motion.div>
-            </motion.li>
+            </motion.div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   )
