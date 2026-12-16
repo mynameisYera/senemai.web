@@ -9,6 +9,7 @@ import {
   useVelocity,
 } from 'framer-motion'
 import { MARQUEE } from '../data'
+import { Logo } from './ui'
 
 const wrap = (min, max, v) => {
   const r = max - min
@@ -42,7 +43,7 @@ function Row({ items, baseVelocity, className }) {
             {content.map((t, i) => (
               <span key={i}>
                 {t}
-                <i>✦</i>
+                <Logo className="track-sep" />
               </span>
             ))}
           </div>

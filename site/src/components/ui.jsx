@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useMotionValue, useSpring } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { EASE } from '../data'
 
 export function Reveal({ children, delay = 0, y = 40, className, as = 'div', ...rest }) {
@@ -18,7 +18,7 @@ export function Reveal({ children, delay = 0, y = 40, className, as = 'div', ...
   )
 }
 
-export function Magnetic({ children, strength = 0.35, className = '' }) {
+export function Magnetic({ children, strength = 0.3, className = '' }) {
   const ref = useRef(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -48,73 +48,16 @@ export function Magnetic({ children, strength = 0.35, className = '' }) {
   )
 }
 
-const GLYPHS = '01<>/\\#%&*+=▲◆●■'
-
-export function Scramble({ text, delay = 0, duration = 900, className }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true })
-  const [out, setOut] = useState(() => text.replace(/\S/g, '·'))
-
-  useEffect(() => {
-    if (!inView) return
-    let raf
-    const start = performance.now() + delay * 1000
-    const tick = (now) => {
-      const p = Math.max(0, (now - start) / duration)
-      const revealed = Math.floor(p * text.length)
-      let s = ''
-      for (let i = 0; i < text.length; i++) {
-        if (text[i] === ' ' || i < revealed) s += text[i]
-        else s += GLYPHS[(Math.random() * GLYPHS.length) | 0]
-      }
-      setOut(s)
-      if (revealed < text.length) raf = requestAnimationFrame(tick)
-      else setOut(text)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [inView, text, delay, duration])
-
-  return (
-    <span ref={ref} className={className} aria-label={text}>
-      <span aria-hidden="true">{out}</span>
-    </span>
-  )
-}
-
-export function CountUp({ value, format = (v) => v.toLocaleString('ru-RU') }) {
-  const [display, setDisplay] = useState(0)
-  const prev = useRef(0)
-
-  useEffect(() => {
-    const controls = animate(prev.current, value, {
-      duration: 1,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(Math.round(v / 1000) * 1000),
-    })
-    prev.current = value
-    return () => controls.stop()
-  }, [value])
-
-  return <>{format(display)}</>
-}
-
-export function TiltCard({ children, className = '', max = 10, ...rest }) {
-  const ref = useRef(null)
+export function TiltCard({ children, className = '', max = 8, ...rest }) {
   const rx = useMotionValue(0)
   const ry = useMotionValue(0)
   const srx = useSpring(rx, { stiffness: 160, damping: 18 })
   const sry = useSpring(ry, { stiffness: 160, damping: 18 })
 
   const onMove = (e) => {
-    const el = ref.current
-    const r = el.getBoundingClientRect()
-    const px = (e.clientX - r.left) / r.width
-    const py = (e.clientY - r.top) / r.height
-    ry.set((px - 0.5) * max)
-    rx.set((0.5 - py) * max)
-    el.style.setProperty('--x', `${px * 100}%`)
-    el.style.setProperty('--y', `${py * 100}%`)
+    const r = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * max)
+    rx.set((0.5 - (e.clientY - r.top) / r.height) * max)
   }
   const reset = () => {
     rx.set(0)
@@ -123,7 +66,6 @@ export function TiltCard({ children, className = '', max = 10, ...rest }) {
 
   return (
     <motion.div
-      ref={ref}
       className={`tilt ${className}`}
       style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }}
       onPointerMove={onMove}
@@ -135,10 +77,14 @@ export function TiltCard({ children, className = '', max = 10, ...rest }) {
   )
 }
 
+export function Logo({ className = '' }) {
+  return <span className={`logo-mask ${className}`} role="img" aria-label="Senem AI" />
+}
+
 export function Arrow({ size = 18 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
     </svg>
   )
 }
